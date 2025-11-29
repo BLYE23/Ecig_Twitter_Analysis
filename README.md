@@ -1,91 +1,91 @@
 # E-cigarette Twitter Analysis
 
-本项目是关于电子烟相关的Twitter数据分析，使用了多种自然语言处理和机器学习技术进行主题建模、特征标注和情感分析。
+This project focuses on analyzing e-cigarette-related Twitter data using various natural language processing and machine learning techniques for topic modeling, feature labeling, and sentiment analysis.
 
-## ⚠️ 重要说明
+## ⚠️ Important Notice
 
-**本仓库仅包含代码文件，不包含任何数据文件。数据不可公开。**
+**This repository contains code files only. Data files are NOT included and are not publicly available.**
 
-如果您想运行这些代码，需要准备自己的Twitter数据集，并按照以下结构组织数据文件。
+If you want to run this code, you need to prepare your own Twitter dataset and organize data files according to the structure described below.
 
-## 📋 项目结构
+## 📋 Project Structure
 
 ```
 ecig/
-├── code/                           # 主要代码目录
-│   ├── twitter_data_downloader.py  # Twitter数据下载器
-│   ├── data_process.ipynb          # 数据处理脚本
+├── code/                           # Main code directory
+│   ├── twitter_data_downloader.py  # Twitter data downloader
+│   ├── data_process.ipynb          # Data processing scripts
 │   │
-│   ├── bertopic/                   # BERTopic主题建模
-│   │   └── code/                   # BERTopic核心代码
-│   │       ├── main.py             # 主程序入口
-│   │       ├── model.py            # 模型定义
-│   │       ├── preprocessing.py    # 数据预处理
-│   │       ├── embeddings.py       # 文本嵌入
-│   │       ├── topic_analysis.py   # 主题分析
+│   ├── bertopic/                   # BERTopic topic modeling
+│   │   └── code/                   # BERTopic core code
+│   │       ├── main.py             # Main program entry
+│   │       ├── model.py            # Model definition
+│   │       ├── preprocessing.py    # Data preprocessing
+│   │       ├── embeddings.py       # Text embeddings
+│   │       ├── topic_analysis.py   # Topic analysis
 │   │       └── ...
 │   │
-│   ├── roberta/                    # RoBERTa模型训练和解释
-│   │   ├── train_roberta_raw.py    # 训练原始数据模型
-│   │   ├── train_roberta_clean.py  # 训练清洗数据模型
-│   │   ├── train_roberta_no_at.py  # 训练去除@符号的模型
-│   │   ├── batch_explain.py        # 批量解释预测结果
-│   │   └── gpt_semantic_framework/ # GPT语义解释框架
-│   │       ├── train_all_models.py # 训练所有模型变体
-│   │       ├── gpt_semantic_explain.py  # GPT语义解释
+│   ├── roberta/                    # RoBERTa model training and explanation
+│   │   ├── train_roberta_raw.py    # Train model on raw data
+│   │   ├── train_roberta_clean.py  # Train model on cleaned data
+│   │   ├── train_roberta_no_at.py  # Train model without @ mentions
+│   │   ├── batch_explain.py        # Batch explanation of predictions
+│   │   └── gpt_semantic_framework/ # GPT semantic explanation framework
+│   │       ├── train_all_models.py # Train all model variants
+│   │       ├── gpt_semantic_explain.py  # GPT semantic explanation
 │   │       └── ...
 │   │
-│   ├── chatgpt/                    # ChatGPT特征标注
-│   │   ├── gpt_feature_label.ipynb # GPT特征标注主程序
-│   │   ├── gpt_fine_tune.ipynb     # GPT微调
-│   │   └── gpt_training_dataset.py # 训练数据集准备
+│   ├── chatgpt/                    # ChatGPT feature labeling
+│   │   ├── gpt_feature_label.ipynb # GPT feature labeling main program
+│   │   ├── gpt_fine_tune.ipynb     # GPT fine-tuning
+│   │   └── gpt_training_dataset.py # Training dataset preparation
 │   │
-│   ├── deepseek/                   # DeepSeek特征标注
+│   ├── deepseek/                   # DeepSeek feature labeling
 │   │   ├── deepseek_feature_label.ipynb
 │   │   └── deepseek_feature_label.py
 │   │
-│   ├── non-handcoding/             # 非人工标注特征提取
+│   ├── non-handcoding/             # Non-manual feature extraction
 │   │   └── non_hand_coding_features.ipynb
 │   │
-│   └── jason_code/                 # 其他分析代码
+│   └── jason_code/                 # Other analysis code
 │       └── non_hand_code_2.ipynb
 │
-├── twitter_bertopic/               # Twitter BERTopic分析（独立模块）
+├── twitter_bertopic/               # Twitter BERTopic analysis (standalone module)
 │   └── twitter_bertopic/
-│       └── code/                   # BERTopic分析代码
+│       └── code/                   # BERTopic analysis code
 │
-├── requirements.txt                # Python依赖包
-├── .gitignore                      # Git忽略文件配置
-└── README.md                       # 本文档
+├── requirements.txt                # Python dependencies
+├── .gitignore                      # Git ignore configuration
+└── README.md                       # This document
 ```
 
-## 🚀 快速开始
+## 🚀 Quick Start
 
-### 1. 环境配置
+### 1. Environment Setup
 
 ```bash
-# 克隆仓库
+# Clone the repository
 git clone https://github.com/BLYE23/Ecig_Twitter_Analysis.git
 cd Ecig_Twitter_Analysis
 
-# 创建虚拟环境（推荐）
+# Create virtual environment (recommended)
 python -m venv venv
 source venv/bin/activate  # Windows: venv\Scripts\activate
 
-# 安装依赖
+# Install dependencies
 pip install -r requirements.txt
 ```
 
-**注意：** PyTorch需要根据您的CUDA版本单独安装，请访问 [PyTorch官网](https://pytorch.org/get-started/locally/) 获取适合您系统的安装命令。
+**Note:** PyTorch needs to be installed separately according to your CUDA version. Please visit [PyTorch official website](https://pytorch.org/get-started/locally/) for installation commands suitable for your system.
 
-例如，对于CUDA 12.1：
+For example, for CUDA 12.1:
 ```bash
 pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
 ```
 
-### 2. 配置API密钥
+### 2. Configure API Keys
 
-本项目使用OpenAI和DeepSeek API进行特征标注。您需要配置以下环境变量：
+This project uses OpenAI and DeepSeek APIs for feature labeling. You need to configure the following environment variables:
 
 ```bash
 # Linux/Mac
@@ -97,129 +97,129 @@ set OPENAI_API_KEY=your-openai-api-key
 set DEEPSEEK_API_KEY=your-deepseek-api-key
 ```
 
-或者在代码中直接设置（不推荐用于生产环境）。
+Or set them directly in the code (not recommended for production environments).
 
-### 3. 准备数据
+### 3. Prepare Data
 
-**由于数据不可公开，本仓库不包含任何数据文件。** 您需要准备自己的数据，并按以下结构组织：
+**Since data is not publicly available, this repository does not include any data files.** You need to prepare your own data and organize it according to the following structure:
 
 ```
 data/
 ├── final_data/
-│   └── final_data_neg.xlsx         # 主数据文件
+│   └── final_data_neg.xlsx         # Main data file
 ├── hand-coding/
-│   └── hand_code_500_final.xlsx    # 人工标注数据
+│   └── hand_code_500_final.xlsx    # Manual annotation data
 ├── finetune_data/
 │   ├── vaping_addiction_finetune.xlsx
 │   └── vaping_addiction_finetune.jsonl
 └── csv_file/
-    └── twitter_data_1.csv          # Twitter原始数据
+    └── twitter_data_1.csv          # Twitter raw data
 ```
 
-**数据文件应包含的字段示例：**
-- `tweet_id`: 推文ID
-- `tweet_text`: 推文文本内容
-- `created_at`: 创建时间
-- 其他特征字段...
+**Example fields in data files:**
+- `tweet_id`: Tweet ID
+- `tweet_text`: Tweet text content
+- `created_at`: Creation time
+- Other feature fields...
 
-## 📊 功能模块
+## 📊 Feature Modules
 
-### 1. Twitter数据下载器 (`twitter_data_downloader.py`)
-使用Playwright自动化工具从Twitter爬取推文数据。
+### 1. Twitter Data Downloader (`twitter_data_downloader.py`)
+Uses Playwright automation tool to scrape tweet data from Twitter.
 
-**主要功能：**
-- 异步批量爬取推文
-- 自动错误处理和重试
-- 支持并发请求限制
+**Main Features:**
+- Asynchronous batch tweet scraping
+- Automatic error handling and retry
+- Concurrent request limiting support
 
-**使用方法：**
+**Usage:**
 ```python
 python code/twitter_data_downloader.py
 ```
 
-### 2. BERTopic主题建模 (`code/bertopic/`)
-使用BERTopic进行主题建模和分析。
+### 2. BERTopic Topic Modeling (`code/bertopic/`)
+Uses BERTopic for topic modeling and analysis.
 
-**主要功能：**
-- 文本预处理和嵌入
-- 动态主题发现
-- 主题可视化
-- 集成OpenAI进行主题标注
+**Main Features:**
+- Text preprocessing and embedding
+- Dynamic topic discovery
+- Topic visualization
+- OpenAI integration for topic labeling
 
-**使用方法：**
+**Usage:**
 ```bash
 cd code/bertopic/code
 python main.py
 ```
 
-### 3. RoBERTa模型训练 (`code/roberta/`)
-使用RoBERTa进行文本分类和可解释性分析。
+### 3. RoBERTa Model Training (`code/roberta/`)
+Uses RoBERTa for text classification and interpretability analysis.
 
-**主要功能：**
-- 多变体RoBERTa模型训练（原始/清洗/去@）
-- Integrated Gradients可解释性分析
-- GPT语义框架集成
+**Main Features:**
+- Multi-variant RoBERTa model training (raw/clean/no_at)
+- Integrated Gradients interpretability analysis
+- GPT semantic framework integration
 
-**训练模型：**
+**Train models:**
 ```bash
 cd code/roberta
 python train_roberta_clean.py
 ```
 
-**生成解释：**
+**Generate explanations:**
 ```bash
 cd code/roberta/gpt_semantic_framework
 python train_all_models.py
 python gpt_semantic_explain.py
 ```
 
-### 4. GPT/DeepSeek特征标注 (`code/chatgpt/`, `code/deepseek/`)
-使用大语言模型进行自动特征标注。
+### 4. GPT/DeepSeek Feature Labeling (`code/chatgpt/`, `code/deepseek/`)
+Uses large language models for automatic feature labeling.
 
-**标注特征包括：**
-- `vaping_addiction`: 电子烟成瘾
-- `story_telling`: 故事叙述
-- `chemical_toxicity`: 化学毒性
-- `call_to_action`: 行动号召
-- `interactive_words`: 互动词汇
-- `research_report`: 研究报告
+**Labeled features include:**
+- `vaping_addiction`: Vaping addiction
+- `story_telling`: Storytelling
+- `chemical_toxicity`: Chemical toxicity
+- `call_to_action`: Call to action
+- `interactive_words`: Interactive words
+- `research_report`: Research report
 
-**使用方法：**
-在Jupyter Notebook中打开对应的`.ipynb`文件运行。
+**Usage:**
+Open the corresponding `.ipynb` files in Jupyter Notebook and run.
 
-### 5. 数据处理 (`data_process.ipynb`)
-数据清洗、特征工程和预处理。
+### 5. Data Processing (`data_process.ipynb`)
+Data cleaning, feature engineering, and preprocessing.
 
-## 🔧 配置说明
+## 🔧 Configuration
 
-### API密钥配置
-代码中的API密钥已替换为占位符 `sk-xxxx-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`。
+### API Key Configuration
+API keys in the code have been replaced with placeholders `sk-xxxx-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`.
 
-您需要在以下位置配置您自己的API密钥：
-1. 设置环境变量（推荐）
-2. 在代码中修改API密钥（仅用于测试）
+You need to configure your own API keys in:
+1. Set environment variables (recommended)
+2. Modify API keys in the code (for testing only)
 
-### 数据路径配置
-代码中的数据路径已统一为相对路径格式（如 `data/...`）。
+### Data Path Configuration
+Data paths in the code have been unified to relative path format (e.g., `data/...`).
 
-如果您的数据文件位置不同，请在代码中修改相应的路径。
+If your data files are located elsewhere, please modify the corresponding paths in the code.
 
-## 📝 依赖包说明
+## 📝 Dependencies
 
-主要依赖：
-- **PyTorch**: 深度学习框架
-- **Transformers**: Hugging Face transformers库
-- **BERTopic**: 主题建模
+Main dependencies:
+- **PyTorch**: Deep learning framework
+- **Transformers**: Hugging Face transformers library
+- **BERTopic**: Topic modeling
 - **OpenAI**: GPT API
-- **Playwright**: 网页自动化
-- **Pandas, NumPy**: 数据处理
-- **Scikit-learn**: 机器学习工具
+- **Playwright**: Web automation
+- **Pandas, NumPy**: Data processing
+- **Scikit-learn**: Machine learning toolkit
 
-完整依赖列表请查看 `requirements.txt`。
+For complete dependency list, please check `requirements.txt`.
 
-## 📄 引用
+## 📄 Citation
 
-如果您在研究中使用了本项目的代码，请引用：
+If you use this project's code in your research, please cite:
 
 ```bibtex
 @misc{ecig_twitter_analysis,
@@ -231,19 +231,19 @@ python gpt_semantic_explain.py
 }
 ```
 
-## 🤝 贡献
+## 🤝 Contributing
 
-欢迎提交Issue和Pull Request！
+Issues and Pull Requests are welcome!
 
-## 📧 联系方式
+## 📧 Contact
 
-如有问题，请通过GitHub Issues联系。
+For questions, please contact via GitHub Issues.
 
-## ⚖️ 免责声明
+## ⚖️ Disclaimer
 
-本项目仅用于学术研究目的。使用本代码时请遵守Twitter的使用条款和数据隐私法规。
+This project is for academic research purposes only. When using this code, please comply with Twitter's Terms of Service and data privacy regulations.
 
 ---
 
-**再次提醒：本仓库不包含任何数据文件，数据不可公开。**
+**Reminder: This repository does NOT contain any data files. Data is not publicly available.**
 
