@@ -1,0 +1,24 @@
+# Core deep learning
+torch>=2.0.0
+transformers>=4.41.0
+accelerate>=0.26.0
+safetensors>=0.4.3
+
+# Data handling
+datasets>=2.18.0
+pandas>=2.0.0
+openpyxl>=3.1.0
+numpy>=1.24.0
+pyarrow>=13.0.0
+
+# Metrics
+scikit-learn>=1.3.0
+tqdm>=4.66.0
+
+# OpenAI API
+openai>=1.0.0
+
+# Text processing
+emoji==0.6.0
+regex>=2024.5.15
+
